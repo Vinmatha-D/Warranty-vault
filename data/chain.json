@@ -1,0 +1,173 @@
+[
+  {
+    "index": 0,
+    "timestamp": 1788593817249,
+    "data": {
+      "type": "GENESIS",
+      "payload": "Warranty Ledger Initialized"
+    },
+    "previousHash": "0",
+    "nonce": 0,
+    "hash": "52780bc526787f326c63d836aea35fb3df1794c1a2ef76a1e23fc208bfb6f0f0"
+  },
+  {
+    "index": 1,
+    "timestamp": 1788593817252,
+    "data": {
+      "type": "PRODUCT_REGISTERED",
+      "actorRole": "manufacturer",
+      "actorId": "mfr-admin",
+      "productId": "PROD-IPH16-992014",
+      "payload": {
+        "productName": "iPhone 16 Pro Max 512GB (Space Black)",
+        "brand": "Apple Inc.",
+        "modelNumber": "PROD-IPH16-992014",
+        "serialNumber": "APL-IPH16-992014",
+        "warrantyPeriodMonths": 24,
+        "customerEmail": "asha@example.com",
+        "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+      }
+    },
+    "previousHash": "52780bc526787f326c63d836aea35fb3df1794c1a2ef76a1e23fc208bfb6f0f0",
+    "nonce": 80,
+    "hash": "000a7b4642d8f5c529e93b83096f3aad95c0415d7518175bfd18d6a3980f540e"
+  },
+  {
+    "index": 2,
+    "timestamp": 1788593817255,
+    "data": {
+      "type": "WARRANTY_ACTIVATED",
+      "actorRole": "retailer",
+      "actorId": "retailer-1",
+      "productId": "PROD-IPH16-992014",
+      "payload": {
+        "ownerId": "asha@example.com",
+        "invoiceNumber": "INV-PROD-IPH16-992014",
+        "invoiceHash": "f5371f209e2c59210b1f5c3e3806e5522ae7de1239c368442a7b52e124e8cbf7"
+      }
+    },
+    "previousHash": "000a7b4642d8f5c529e93b83096f3aad95c0415d7518175bfd18d6a3980f540e",
+    "nonce": 327,
+    "hash": "00a46e985398a0cacbe52e1fb5184bfebf96c5114d1839ed010e1325e33db20f"
+  },
+  {
+    "index": 3,
+    "timestamp": 1788593817260,
+    "data": {
+      "type": "PRODUCT_REGISTERED",
+      "actorRole": "manufacturer",
+      "actorId": "mfr-admin",
+      "productId": "PROD-MBP16-883012",
+      "payload": {
+        "productName": "MacBook Pro 16\" M3 Max (64GB RAM)",
+        "brand": "Apple Inc.",
+        "modelNumber": "PROD-MBP16-883012",
+        "serialNumber": "APL-MBP16-883012",
+        "warrantyPeriodMonths": 36,
+        "customerEmail": "john@example.com",
+        "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+      }
+    },
+    "previousHash": "00a46e985398a0cacbe52e1fb5184bfebf96c5114d1839ed010e1325e33db20f",
+    "nonce": 120,
+    "hash": "002b3c4da9f3d1c833b87330306cf908e29e0535d057f11a47c68a39660f7ca4"
+  },
+  {
+    "index": 4,
+    "timestamp": 1788593817264,
+    "data": {
+      "type": "WARRANTY_ACTIVATED",
+      "actorRole": "retailer",
+      "actorId": "retailer-1",
+      "productId": "PROD-MBP16-883012",
+      "payload": {
+        "ownerId": "john@example.com",
+        "invoiceNumber": "INV-PROD-MBP16-883012",
+        "invoiceHash": "6ab121f72ca937be79c179d124142f296e0a37b796213a197babdd193deb121f"
+      }
+    },
+    "previousHash": "002b3c4da9f3d1c833b87330306cf908e29e0535d057f11a47c68a39660f7ca4",
+    "nonce": 181,
+    "hash": "0016167b0dabced48073696b14c6455e5a05cfef16690e84ddc3521a8b546a97"
+  },
+  {
+    "index": 5,
+    "timestamp": 1788593817267,
+    "data": {
+      "type": "PRODUCT_REGISTERED",
+      "actorRole": "manufacturer",
+      "actorId": "mfr-admin",
+      "productId": "PROD-S24U-774019",
+      "payload": {
+        "productName": "Samsung Galaxy S24 Ultra 1TB",
+        "brand": "Samsung Electronics",
+        "modelNumber": "PROD-S24U-774019",
+        "serialNumber": "SMG-S24U-774019",
+        "warrantyPeriodMonths": 24,
+        "customerEmail": "customer@example.com",
+        "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+      }
+    },
+    "previousHash": "0016167b0dabced48073696b14c6455e5a05cfef16690e84ddc3521a8b546a97",
+    "nonce": 129,
+    "hash": "00528853fdc74007718f6a921d89b90470c199b76a27225d58c69137d4bc2f54"
+  },
+  {
+    "index": 6,
+    "timestamp": 1788593817269,
+    "data": {
+      "type": "WARRANTY_ACTIVATED",
+      "actorRole": "retailer",
+      "actorId": "retailer-1",
+      "productId": "PROD-S24U-774019",
+      "payload": {
+        "ownerId": "customer@example.com",
+        "invoiceNumber": "INV-PROD-S24U-774019",
+        "invoiceHash": "aeb80a44e3087198766ba69fa488b1803dfb739c7dfc967fa320e1e634c4695b"
+      }
+    },
+    "previousHash": "00528853fdc74007718f6a921d89b90470c199b76a27225d58c69137d4bc2f54",
+    "nonce": 555,
+    "hash": "0021eb44fcaeb503fc468d8679be563f13d9698b9343d739eb8dd0bb12e2f13d"
+  },
+  {
+    "index": 7,
+    "timestamp": 1788593817275,
+    "data": {
+      "type": "PRODUCT_REGISTERED",
+      "actorRole": "manufacturer",
+      "actorId": "mfr-admin",
+      "productId": "PROD-SONY-552011",
+      "payload": {
+        "productName": "Sony BRAVIA XR 65\" OLED 4K TV",
+        "brand": "Sony Electronics",
+        "modelNumber": "PROD-SONY-552011",
+        "serialNumber": "SNY-BRV65-552011",
+        "warrantyPeriodMonths": 12,
+        "customerEmail": "asha@example.com",
+        "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+      }
+    },
+    "previousHash": "0021eb44fcaeb503fc468d8679be563f13d9698b9343d739eb8dd0bb12e2f13d",
+    "nonce": 84,
+    "hash": "00e5e5ff9a88ac027217db122bce0c57841b933476054b91a4580c9dcd30f754"
+  },
+  {
+    "index": 8,
+    "timestamp": 1788593817279,
+    "data": {
+      "type": "WARRANTY_ACTIVATED",
+      "actorRole": "retailer",
+      "actorId": "retailer-1",
+      "productId": "PROD-SONY-552011",
+      "payload": {
+        "ownerId": "asha@example.com",
+        "invoiceNumber": "INV-PROD-SONY-552011",
+        "invoiceHash": "807143130e5ece277e1e01dd14ab3a11c336b3bf941f325bf68ff1598356af42"
+      }
+    },
+    "previousHash": "00e5e5ff9a88ac027217db122bce0c57841b933476054b91a4580c9dcd30f754",
+    "nonce": 91,
+    "hash": "00c4e96912d1c468a455b897c1c45ec63a6530fbaac4fe6869605bc3535ba190"
+  }
+]
