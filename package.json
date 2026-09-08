@@ -6,9 +6,10 @@
     "server": "node server.js",
     "frontend": "npm run dev --prefix frontend",
     "node": "npx hardhat node",
+    "node:start": "node scripts/start-node-and-deploy.js",
     "dev": "npx concurrently -n \"BACKEND,FRONTEND\" -c \"cyan,magenta\" \"node server.js\" \"npm run dev --prefix frontend\"",
     "deploy": "npx hardhat run scripts/deploy-and-sync.js --network localhost",
-    "start:all": "npx concurrently -n \"HARDHAT,BACKEND,FRONTEND\" -c \"yellow,cyan,magenta\" \"npx hardhat node\" \"node server.js\" \"npm run dev --prefix frontend\"",
+    "start:all": "npx concurrently -n \"HARDHAT,BACKEND,FRONTEND\" -c \"yellow,cyan,magenta\" \"node scripts/start-node-and-deploy.js\" \"node server.js\" \"npm run dev --prefix frontend\"",
     "demo": "npx hardhat run scripts/demo-flow.js --network localhost"
   },
   "dependencies": {

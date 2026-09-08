@@ -696,14 +696,34 @@ Verify Link  : ${verifyUrl}
     setLoading(true);
 
     try {
-      if (window.ethereum && account) {
-        const provider = new ethers.BrowserProvider(window.ethereum);
-        const signer = await provider.getSigner();
-        const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
-        const tx = await contract.claimWarranty(claimModalProduct.productId);
-        setStatusMsg("Claim submitted to blockchain via MetaMask. Confirming...");
-        await tx.wait();
+      let activeAccount = account;
+      if (!activeAccount && window.ethereum) {
+        try {
+          const provider = new ethers.BrowserProvider(window.ethereum);
+          const accs = await provider.send("eth_requestAccounts", []);
+          if (accs && accs.length > 0) {
+            activeAccount = accs[0];
+            setAccount(accs[0]);
+          }
+        } catch (e) {
+          console.warn("Wallet request accounts cancelled/failed:", e);
+        }
       }
+
+      if (!activeAccount) {
+        const msg = "🦊 MetaMask Required: Please connect your wallet in the top-right corner to broadcast this claim to the Hardhat blockchain.";
+        alert(msg);
+        setStatusMsg(msg);
+        setLoading(false);
+        return;
+      }
+
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const signer = await provider.getSigner();
+      const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+      const tx = await contract.claimWarranty(claimModalProduct.productId);
+      setStatusMsg("Claim transaction submitted to MetaMask. Confirming on-chain...");
+      await tx.wait();
 
       setProducts(prev => prev.map(p => {
         if (p.productId === claimModalProduct.productId) {
@@ -712,7 +732,7 @@ Verify Link  : ${verifyUrl}
         return p;
       }));
 
-      setStatusMsg(`✓ Warranty Claim submitted on-chain for ${claimModalProduct.productName}`);
+      setStatusMsg(`✓ Warranty Claim confirmed on Hardhat blockchain for ${claimModalProduct.productName}`);
       setClaimModalProduct(null);
       setClaimReason("");
     } catch (err) {
@@ -724,9 +744,6 @@ Verify Link  : ${verifyUrl}
     }
   };
 
-  // ----------------------------------------------------
-  // ACTION 4: RESELL / TRANSFER
-  // ----------------------------------------------------
   // ----------------------------------------------------
   // ACTION 4: RESELL / TRANSFER
   // ----------------------------------------------------
@@ -744,14 +761,34 @@ Verify Link  : ${verifyUrl}
     setLoading(true);
 
     try {
-      if (window.ethereum && account) {
-        const provider = new ethers.BrowserProvider(window.ethereum);
-        const signer = await provider.getSigner();
-        const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
-        const tx = await contract.transferWarranty(resellModalProduct.productId, buyerAddress);
-        setStatusMsg("Transfer transaction submitted to MetaMask. Confirming...");
-        await tx.wait();
+      let activeAccount = account;
+      if (!activeAccount && window.ethereum) {
+        try {
+          const provider = new ethers.BrowserProvider(window.ethereum);
+          const accs = await provider.send("eth_requestAccounts", []);
+          if (accs && accs.length > 0) {
+            activeAccount = accs[0];
+            setAccount(accs[0]);
+          }
+        } catch (e) {
+          console.warn("Wallet request accounts cancelled/failed:", e);
+        }
       }
+
+      if (!activeAccount) {
+        const msg = "🦊 MetaMask Required: Please connect your wallet in the top-right corner to broadcast this ownership transfer to the Hardhat blockchain.";
+        alert(msg);
+        setStatusMsg(msg);
+        setLoading(false);
+        return;
+      }
+
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const signer = await provider.getSigner();
+      const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+      const tx = await contract.transferWarranty(resellModalProduct.productId, buyerAddress);
+      setStatusMsg("Transfer transaction submitted to MetaMask. Confirming on-chain...");
+      await tx.wait();
 
       setProducts(prev => prev.map(p => {
         if (p.productId === resellModalProduct.productId) {
@@ -760,7 +797,7 @@ Verify Link  : ${verifyUrl}
         return p;
       }));
 
-      setStatusMsg(`✓ Warranty ownership resold & transferred to ${buyerAddress.slice(0, 6)}...${buyerAddress.slice(-4)}`);
+      setStatusMsg(`✓ Warranty ownership resold & confirmed on-chain to ${buyerAddress.slice(0, 6)}...${buyerAddress.slice(-4)}`);
       setResellModalProduct(null);
       setBuyerAddress("");
     } catch (err) {
@@ -820,7 +857,21 @@ Verify Link  : ${verifyUrl}
       }
 
       // 2. Post to Hardhat smart contract if MetaMask connected
-      if (window.ethereum && account) {
+      let activeAccount = account;
+      if (!activeAccount && window.ethereum) {
+        try {
+          const provider = new ethers.BrowserProvider(window.ethereum);
+          const accs = await provider.send("eth_requestAccounts", []);
+          if (accs && accs.length > 0) {
+            activeAccount = accs[0];
+            setAccount(accs[0]);
+          }
+        } catch (e) {
+          console.warn("Wallet request accounts cancelled/failed:", e);
+        }
+      }
+
+      if (window.ethereum && activeAccount) {
         const provider = new ethers.BrowserProvider(window.ethereum);
         const signer = await provider.getSigner();
         const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
