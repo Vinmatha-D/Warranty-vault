@@ -1,31 +1,104 @@
 # Node modules
 /node_modules
+**/node_modules
 
-# Compilation output
+# Compilation and build output
 /dist
+**/dist
+/build
+**/build
+
+# Cache directories
+/cache
+**/cache
+/.cache
+**/.cache
 
 # pnpm deploy output
 /bundle
 
 # Hardhat Build Artifacts
 /artifacts
-
-# Hardhat compilation (v2) support directory
-/cache
+**/artifacts
 
 # Typechain output
 /types
 
-# Environment files
+# ─── SECURITY: Environment files ─────────────────────────────
+# NEVER commit .env files with real secrets!
 .env
 .env.*
+*.env
+**/.env
+blockchain/.env
 !.env.example
+!.env*.example
+
+# ─── SECURITY: Sensitive data ────────────────────────────────
+# Local blockchain data (may contain PII)
+backend/data/chain.json
+backend/data/
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # Hardhat coverage reports
 /coverage
+**/coverage
 
 # Gas snapshot files
 /.gas-snapshot
 
 # Snapshot cheatcodes output
 /snapshots
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python & Word temporary files
+__pycache__/
+**/__pycache__/
+*.pyc
+~$*
+test_header_footer.docx
+test_leader.docx
+test_page_num.docx
+test_page_num.pdf
+test_table.docx
+
+# Ad-hoc scratch & diagnostic scripts containing API keys or DB helpers
+scratch/
+backend/test/checkAtlas.ts
+backend/test/checkReceiptsDirect.ts
+backend/test/checkTxHashes.ts
+backend/test/inspectProf96.ts
+backend/test/inspectSepoliaEvents.ts
+backend/test/testChunk.ts
+backend/test/testClaim.ts
+backend/test/testVerifyAllCandidates.ts
+
+# Large intermediate report extraction dumps
+user_report_images/
+user_screenshots_rendered/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Local files
+.DS_Store
